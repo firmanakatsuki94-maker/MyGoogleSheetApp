@@ -1,13 +1,25 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>APP pembayaran</title>
+  <meta charset="UTF-8">
+  <title>My Google Sheet App</title>
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
-    <script>
-        // Redirect to the URL you want to lock
-        window.location.href = "https://docs.google.com/spreadsheets/d/1x3MZMBQJm8RlMggQDDRrYuyXeWSNlRVNYdGePoieZro/edit?usp=sharing";
-    </script>
+  <h1>Loading...</h1>
+
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/service-worker.js')
+        .then(() => console.log('Service Worker registered'))
+        .catch(console.error);
+    }
+
+    // Redirect after small delay (optional, allows SW to register)
+    setTimeout(() => {
+      window.location.href = "https://docs.google.com/spreadsheets/d/1x3MZMBQJm8RlMggQDDRrYuyXeWSNlRVNYdGePoieZro/edit?usp=sharing";
+    }, 100);
+  </script>
 </body>
 </html>
