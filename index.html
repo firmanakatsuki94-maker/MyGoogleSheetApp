@@ -1,25 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>My Google Sheet App</title>
-  <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<title>My Sheet App</title>
+<link rel="manifest" href="manifest.json">
+<style>
+  body, html { margin: 0; height: 100%; }
+  iframe { width: 100%; height: 100%; border: none; }
+</style>
 </head>
 <body>
-  <h1>Loading...</h1>
-
-  <script>
-    // Register service worker
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('/service-worker.js')
-        .then(() => console.log('Service Worker registered'))
-        .catch(console.error);
-    }
-
-    // Redirect after small delay (optional, allows SW to register)
-    setTimeout(() => {
-      window.location.href = "https://docs.google.com/spreadsheets/d/1x3MZMBQJm8RlMggQDDRrYuyXeWSNlRVNYdGePoieZro/edit?usp=sharing";
-    }, 100);
-  </script>
+<iframe src="https://docs.google.com/spreadsheets/d/1x3MZMBQJm8RlMggQDDRrYuyXeWSNlRVNYdGePoieZro/edit?usp=sharing"></iframe>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/service-worker.js');
+}
+</script>
 </body>
 </html>
